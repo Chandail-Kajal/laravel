@@ -1,16 +1,46 @@
 @extends('layouts.app')
 
 @section('content')
-    @if(isset($urlData))
-        @foreach($urlData as $key => $value)
-            <p><strong>{{ $key }}:</strong> {{ is_array($value) ? json_encode($value) : $value }}</p>
-        @endforeach
-    @else
-        <p>No data found.</p>
-    @endif
+   @foreach($urlData as $business)
+    <div class="business-card border p-3 mb-3">
+        <!-- Business Header -->
+        <div class="d-flex align-items-center gap-3">
+            <img src="{{ $business['photo1'] ?? '' }}" alt="{{ $business['shop_name'] ?? '' }}" class="img-fluid" style="width:80px;height:80px;">
+            <div>
+                <h4 class="mb-1">{{ $business['shop_name'] ?? 'No Name' }}</h4>
+                <p class="mb-0">{{ $business['address'] ?? '' }}</p>
+                <p class="mb-0">Distance: {{ $business['distance'] ?? '' }} km</p>
+                <p class="mb-0">Open/Close: {!! $business['time'] ?? '' !!}</p>
+            </div>
+        </div>
 
-    <section class="popular_two">
-        <div class="container">
+        <!-- Rating -->
+        <div class="mt-2">
+            {!! $business['rating_stars'] ?? '' !!}
+        </div>
+
+        <!-- Icons -->
+        <div class="mt-2">
+            {!! $business['icon'] ?? '' !!}
+        </div>
+
+        <!-- Action Links -->
+        <div class="mt-2 d-flex flex-wrap gap-2">
+            {!! $business['call_s'] ?? '' !!}
+            {!! $business['chat_s'] ?? '' !!}
+            {!! $business['whatsapp_link'] ?? '' !!}
+            {!! $business['direction_link'] ?? '' !!}
+            {!! $business['share_s'] ?? '' !!}
+        </div>
+
+        <!-- Subcategories -->
+        <div class="mt-2">
+            {!! $business['random_subcategory_div'] ?? '' !!}
+        </div>
+    </div>
+@endforeach
+<section class="popular_two">
+        <div class="container" id="business-container">
             <div class="row">
                 <div class="">
                     <ul class="d-flex flex-rows text-center pt-2 m-2 ">
@@ -3134,6 +3164,37 @@
         clearInterval(intervalId);
         intervalId = setInterval(startTyping, 200); 
     </script>
+    <!-- Somewhere in your blade, add the placeholder -->
+<div id="business-container"></div>
+
+<!-- Other HTML content -->
+
+<!-- Add this script at the very bottom -->
+<div id="business-container"></div>
+
+// For fetching JSON dynamically
+public function fetchBusinesses(Request $request)
+{
+    $business = $this->getFormattedBusinesses($request); // move all your current $business formatting logic into a separate private function
+
+    return response()->json($business);
+}
+
+// Private helper to format business data
+private function getFormattedBusinesses($request)
+{
+    $business = []; // populate this array from DB
+    foreach ($business as $key => $bus) {
+        $bus['rating_stars'] = $this->generateRatingStars($bus);
+        $bus['icon'] = $this->generateIcons($bus);
+        $bus['random_subcategory_div'] = $bus['random_subcategory_div'] ?? '';
+        $business[$key] = $bus;
+    }
+    return $business;
+}
+
+
+
    
 
 @endsection

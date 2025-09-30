@@ -55,7 +55,35 @@
             </a>
         @endauth
     </div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    fetch('/fetch-businesses')
+        .then(res => res.json())
+        .then(data => {
+            const container = document.getElementById('business-container');
+            container.innerHTML = '';
 
+            data.forEach(bus => {
+                container.innerHTML += `
+                    <div class="business-card border p-3 mb-3">
+                        <div class="d-flex gap-3">
+                            <img src="${bus.photo1}" alt="${bus.shop_name}" style="width:80px;height:80px;">
+                            <div>
+                                <h4>${bus.shop_name}</h4>
+                                <p>${bus.address}</p>
+                                <p>Distance: ${bus.distance || 'N/A'} km</p>
+                                <p>${bus.time}</p>
+                            </div>
+                        </div>
+                        <div>${bus.rating_stars}</div>
+                        <div>${bus.icon}</div>
+                        <div>${bus.random_subcategory_div}</div>
+                    </div>`;
+            });
+        })
+        .catch(err => console.error(err));
+});
+</script>
  
 </body>
 </html>

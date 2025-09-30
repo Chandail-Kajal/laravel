@@ -13,3 +13,8 @@ Route::get('/', function (Request $request) {
 
 Route::get('/{city}/{category}/lmid-{id}', [App\Http\Controllers\Controller::class, 'index']);
 
+
+
+
+
+    
